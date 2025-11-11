@@ -9,7 +9,6 @@ import com.korit.study2.util.PasswordEncoder;
 
 import java.util.Optional;
 import java.util.List;
-import java.util.ArrayList;
 
 public class UserService {
     private static UserService instance;

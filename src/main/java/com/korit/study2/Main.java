@@ -89,17 +89,17 @@ public class Main {
                 principal = null;
             }else if ("3".equals(selectMenu)) {
                 System.out.println("[ 전체 회원 조회 ]");
-                System.out.println(userService.getUserAllList());
+                userService.getUserAllList().forEach(System.out::println);
             } else if ("4".equals(selectMenu)) {
                 System.out.println("[ 회원 검색 ]");
                 System.out.print("username >> ");
                 String username = scanner.nextLine();
 
-                List<GetUserListRespDto> list = userService.getUserByKeyword(username);
-                if (list.isEmpty()) {
+                List<GetUserListRespDto> foundUserList = userService.getUserByKeyword(username);
+                if (foundUserList.isEmpty()) {
                     System.out.println("해당 회원이 존재하지 않습니다.");
                 } else {
-                    System.out.println(list);
+                    foundUserList.forEach(System.out::println);
                 }
             }
         }
